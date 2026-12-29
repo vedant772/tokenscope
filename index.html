@@ -1,0 +1,16 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TokenScope</title><link rel="stylesheet" href="/style.css"></head>
+<body><header><div class="brand"><span class="logo">◉</span> TokenScope</div><span class="badge">LOCAL INFERENCE LAB</span></header>
+<main><div class="eyebrow">MODEL PERFORMANCE</div><h1>Inference workspace</h1><p class="muted">Measure how quickly a local model starts responding and generates tokens.</p>
+<div class="layout"><section class="panel"><div class="eyebrow">EXPERIMENT</div><h2>Benchmark setup</h2>
+<label>Execution mode<select id="mode"><option value="demo">Simulated demo</option><option value="local">Local Ollama</option></select></label>
+<label>Model<select id="model"><option value="demo">Demo model</option></select></label>
+<p id="status" class="muted">Demo values are simulated.</p>
+<label>Prompt<textarea id="prompt" rows="5" maxlength="8000">Explain how a streaming language model generates a response in three short sentences.</textarea></label>
+<label>Runs<select id="runs"><option>1</option><option selected>3</option><option>5</option></select></label>
+<div class="actions"><button id="start">Run benchmark</button><button id="cancel" class="ghost" disabled>Cancel</button></div></section>
+<div><section class="panel"><div class="eyebrow">RESULTS</div><h2>Performance summary</h2><div class="metrics">
+<article><small>Tokens / second</small><strong id="rate">—</strong></article><article><small>First token</small><strong id="first">—</strong></article><article><small>Total tokens</small><strong id="tokens">—</strong></article></div>
+<div id="chart" class="chart"></div><p class="muted">Throughput uses model evaluation time. First-token latency is measured from request start.</p></section>
+<section class="panel"><div class="eyebrow">STREAM</div><h2>Model response</h2><pre id="response">Run a benchmark to see streamed output.</pre></section>
+<section class="panel"><div class="eyebrow">SESSION</div><h2>Run history</h2><div class="table"><table><thead><tr><th>Model</th><th>Run</th><th>tok/s</th><th>First token</th><th>Tokens</th></tr></thead><tbody id="history"></tbody></table></div></section></div></div></main>
+<footer>TokenScope · Local measurements · Demo mode is simulated</footer><script type="module" src="/src/app.mjs"></script></body></html>
